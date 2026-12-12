@@ -56,8 +56,32 @@ public interface DeathforgedTitlesConfig extends Config
 		return 40;
 	}
 
-	@ConfigItem(keyName = "inChat", name = "In chat", description = "Add your title to your name in public, friends and clan chat", section = display, position = 2)
-	default boolean inChat()
+	@ConfigItem(keyName = "publicChat", name = "Public chat", description = "Add your title to your name in public chat", section = display, position = 2)
+	default boolean publicChat()
+	{
+		return true;
+	}
+
+	@ConfigItem(keyName = "friendsChat", name = "Friends chat", description = "Add your title to your name in friends chat (chat-channel)", section = display, position = 3)
+	default boolean friendsChat()
+	{
+		return true;
+	}
+
+	@ConfigItem(keyName = "clanChat", name = "Clan chat", description = "Add your title to your name in your clan's chat", section = display, position = 4)
+	default boolean clanChat()
+	{
+		return true;
+	}
+
+	@ConfigItem(keyName = "guestClanChat", name = "Guest clan chat", description = "Add your title to your name in a clan chat you visit as a guest", section = display, position = 5)
+	default boolean guestClanChat()
+	{
+		return true;
+	}
+
+	@ConfigItem(keyName = "groupChat", name = "Group Ironman chat", description = "Add your title to your name in your Group Ironman group's chat", section = display, position = 6)
+	default boolean groupChat()
 	{
 		return true;
 	}

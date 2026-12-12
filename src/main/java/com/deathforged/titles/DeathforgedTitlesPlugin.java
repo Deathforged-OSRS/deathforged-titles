@@ -3,8 +3,6 @@ package com.deathforged.titles;
 import com.google.gson.Gson;
 import com.google.inject.Provides;
 import java.util.Collections;
-import java.util.EnumSet;
-import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -40,14 +38,6 @@ import okhttp3.OkHttpClient;
 public class DeathforgedTitlesPlugin extends Plugin
 {
 	private static final long REFRESH_SECONDS = 60;
-	private static final Set<ChatMessageType> CHAT_TYPES = EnumSet.of(
-		ChatMessageType.PUBLICCHAT,
-		ChatMessageType.MODCHAT,
-		ChatMessageType.FRIENDSCHAT,
-		ChatMessageType.CLAN_CHAT,
-		ChatMessageType.CLAN_GUEST_CHAT,
-		ChatMessageType.CLAN_GIM_CHAT
-	);
 
 	@Inject
 	private Client client;
@@ -144,7 +134,7 @@ public class DeathforgedTitlesPlugin extends Plugin
 	{
 		TitleTag t = title;
 		String me = myName;
-		if (!config.inChat() || t == null || me == null || !CHAT_TYPES.contains(e.getType()))
+		if (t == null || me == null || !showsIn(e.getType(), config))
 		{
 			return;
 		}
@@ -154,6 +144,31 @@ public class DeathforgedTitlesPlugin extends Plugin
 		}
 		MessageNode node = e.getMessageNode();
 		node.setName(TitleFormatter.chatName(node.getName(), t));
+	}
+
+	/** Whether your title goes on your name in this kind of chat line, per the "Where it shows" settings. */
+	static boolean showsIn(ChatMessageType type, DeathforgedTitlesConfig config)
+	{
+		if (type == null)
+		{
+			return false;
+		}
+		switch (type)
+		{
+			case PUBLICCHAT:
+			case MODCHAT:
+				return config.publicChat();
+			case FRIENDSCHAT:
+				return config.friendsChat();
+			case CLAN_CHAT:
+				return config.clanChat();
+			case CLAN_GUEST_CHAT:
+				return config.guestClanChat();
+			case CLAN_GIM_CHAT:
+				return config.groupChat();
+			default:
+				return false;
+		}
 	}
 
 	private void refresh()

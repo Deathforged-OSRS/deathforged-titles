@@ -29,7 +29,13 @@ and you pick which earned title to show. The plugin only displays it.
 | Dashboard token | Proves to the dashboard that the request comes from you. Stored as a secret. |
 | Above your head | Show the title above your character. |
 | Height above head | How far above your character it sits. |
-| In chat | Add the title to your name in public, friends and clan chat. |
+| Public chat | Add the title to your name in public chat. |
+| Friends chat | The same in friends chat (chat-channel). |
+| Clan chat | The same in your clan's chat. |
+| Guest clan chat | The same in a clan chat you visit as a guest. |
+| Group Ironman chat | The same in your Group Ironman group's chat. |
+
+Every place has its own switch, so the title can show anywhere from all of them to none.
 
 ## Network use, exactly
 
